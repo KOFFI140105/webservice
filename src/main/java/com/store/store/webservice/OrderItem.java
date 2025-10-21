@@ -7,6 +7,7 @@ package com.store.store.webservice;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 
@@ -16,9 +17,9 @@ import javax.persistence.OneToOne;
  */
 @Entity
 public class OrderItem {
-    @id
+    @Id
     @GeneratedValue
-    private String id;
+    private int id;
     private String quantity;
 @ManyToOne
     private PurchaseOrder purchaseOrder;
@@ -29,13 +30,13 @@ public class OrderItem {
 
     }
 
-    public OrderItem(String id, String quantity) {
+    public OrderItem(int id, String quantity) {
         this.id = id;
         this.quantity = quantity;
     }
 
     //getters
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -44,7 +45,7 @@ public class OrderItem {
     }
     //setters
 
-    public void setId(String id) {
+    public void setId(int id) {
         this.id = id;
 
     }
