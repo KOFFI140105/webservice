@@ -5,6 +5,7 @@
 package com.store.store.webservice;
 
 import javax.persistence.Entity;
+import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 
@@ -14,7 +15,8 @@ import javax.persistence.OneToMany;
  */
 @Entity
 public class Product { 
-    private String id;
+    @Id
+    private int id;
     private String name;
     private String price;
     @ManyToOne
@@ -30,13 +32,13 @@ public class Product {
     }
     //constructeur  paramétré
     
-    public Product(String id,String name,String price){
+    public Product(int id,String name,String price){
         this.id=id;
         this.name = name;
         this.price = price;
     }
     //getters 
-    public String getId(){
+    public int getId(){
         return id;
     }
     public String getName(){

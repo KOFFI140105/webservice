@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.store.store.webservice.service;
+package com.store.webservice;
 
-import com.store.store.webservice.OrderItem;
+import com.store.store.webservice.PurchaseOrder;
 import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
@@ -24,54 +24,54 @@ import javax.ws.rs.core.MediaType;
  * @author User
  */
 @Stateless
-@Path("com.store.store.webservice.orderitem")
-public class OrderItemFacadeREST extends AbstractFacade<OrderItem> {
+@Path("com.store.store.webservice.purchaseorder")
+public class PurchaseOrderFacadeREST extends AbstractFacade<PurchaseOrder> {
 
     @PersistenceContext(unitName = "com.store_store-webservice_war_1.0-SNAPSHOTPU")
     private EntityManager em;
 
-    public OrderItemFacadeREST() {
-        super(OrderItem.class);
+    public PurchaseOrderFacadeREST() {
+        super(PurchaseOrder.class);
     }
 
     @POST
     @Override
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public void create(OrderItem entity) {
+    public void create(PurchaseOrder entity) {
         super.create(entity);
     }
 
     @PUT
     @Path("{id}")
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public void edit(@PathParam("id") Integer id, OrderItem entity) {
+    public void edit(@PathParam("id") String id, PurchaseOrder entity) {
         super.edit(entity);
     }
 
     @DELETE
     @Path("{id}")
-    public void remove(@PathParam("id") Integer id) {
+    public void remove(@PathParam("id") String id) {
         super.remove(super.find(id));
     }
 
     @GET
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public OrderItem find(@PathParam("id") Integer id) {
+    public PurchaseOrder find(@PathParam("id") String id) {
         return super.find(id);
     }
 
     @GET
     @Override
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public List<OrderItem> findAll() {
+    public List<PurchaseOrder> findAll() {
         return super.findAll();
     }
 
     @GET
     @Path("{from}/{to}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public List<OrderItem> findRange(@PathParam("from") Integer from, @PathParam("to") Integer to) {
+    public List<PurchaseOrder> findRange(@PathParam("from") Integer from, @PathParam("to") Integer to) {
         return super.findRange(new int[]{from, to});
     }
 

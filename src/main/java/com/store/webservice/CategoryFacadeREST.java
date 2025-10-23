@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.store.store.webservice.service;
+package com.store.webservice;
 
-import com.store.store.webservice.Product;
+import com.store.store.webservice.Category;
 import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
@@ -24,27 +24,27 @@ import javax.ws.rs.core.MediaType;
  * @author User
  */
 @Stateless
-@Path("com.store.store.webservice.product")
-public class ProductFacadeREST extends AbstractFacade<Product> {
+@Path("com.store.store.webservice.category")
+public class CategoryFacadeREST extends AbstractFacade<Category> {
 
     @PersistenceContext(unitName = "com.store_store-webservice_war_1.0-SNAPSHOTPU")
     private EntityManager em;
 
-    public ProductFacadeREST() {
-        super(Product.class);
+    public CategoryFacadeREST() {
+        super(Category.class);
     }
 
     @POST
     @Override
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public void create(Product entity) {
+    public void create(Category entity) {
         super.create(entity);
     }
 
     @PUT
     @Path("{id}")
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public void edit(@PathParam("id") String id, Product entity) {
+    public void edit(@PathParam("id") String id, Category entity) {
         super.edit(entity);
     }
 
@@ -57,21 +57,21 @@ public class ProductFacadeREST extends AbstractFacade<Product> {
     @GET
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public Product find(@PathParam("id") String id) {
+    public Category find(@PathParam("id") String id) {
         return super.find(id);
     }
 
     @GET
     @Override
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public List<Product> findAll() {
+    public List<Category> findAll() {
         return super.findAll();
     }
 
     @GET
     @Path("{from}/{to}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public List<Product> findRange(@PathParam("from") Integer from, @PathParam("to") Integer to) {
+    public List<Category> findRange(@PathParam("from") Integer from, @PathParam("to") Integer to) {
         return super.findRange(new int[]{from, to});
     }
 

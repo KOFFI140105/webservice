@@ -22,7 +22,7 @@ public class PurchaseOrder {
 
     @Id
     @GeneratedValue
-    private String id;
+    private long id;
     private LocalDate date;
     private String statuts;
     @OneToOne(mappedBy = "Purchase", cascade = CascadeType.ALL)
@@ -34,7 +34,7 @@ public class PurchaseOrder {
     }
     //constructeur paramétré
 
-    public PurchaseOrder(String id, LocalDate date, String status) {
+    public PurchaseOrder(long id, LocalDate date, String status) {
         this.id = id;
         this.date = date;
         this.statuts = status;
@@ -42,7 +42,7 @@ public class PurchaseOrder {
     }
 
     //getters
-    public String getId() {
+    public long getId() {
         return id;
     }
 
@@ -55,7 +55,7 @@ public class PurchaseOrder {
     }
     //setters
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -66,5 +66,4 @@ public class PurchaseOrder {
     public void setStatus(String statuts) {
 
     }
-
-}
+        }

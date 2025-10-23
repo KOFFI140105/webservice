@@ -4,6 +4,7 @@
  */
 package com.store.store.webservice.resources.service;
 
+import com.store.service.Customer;
 import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
@@ -24,7 +25,7 @@ import javax.ws.rs.core.MediaType;
  */
 @Stateless
 @Path("customer")
-public class CustomerFacadeREST extends AbstractFacade<Customer> {
+public class CustomerFacadeREST extends AbstractFacade<Custmer> {
 
     @PersistenceContext(unitName = "com.store_store-webservice_war_1.0-SNAPSHOTPU")
     private EntityManager em;

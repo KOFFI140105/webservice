@@ -46,12 +46,20 @@ public class OrderItem {
     //setters
 
     public void setId(int id) {
-        this.id = id;
+        this.id =id;
 
     }
 
     public void setQuantity(String quantity) {
         this.quantity = quantity;
 
+    }
+
+    public Object getProduct() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public void setProduct(Product product) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
